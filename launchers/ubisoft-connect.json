@@ -1,0 +1,135 @@
+{
+  "format": 1,
+  "id": "ubisoft-connect",
+  "name": "Ubisoft Connect",
+  "maker": "Ubisoft",
+  "games": [
+    {
+      "id": "assassins-creed-shadows",
+      "name": "Assassin's Creed Shadows",
+      "kind": "action",
+      "code": "8006"
+    },
+    {
+      "id": "assassins-creed-mirage",
+      "name": "Assassin's Creed Mirage",
+      "kind": "action",
+      "code": "6100"
+    },
+    {
+      "id": "assassins-creed-valhalla",
+      "name": "Assassin's Creed Valhalla",
+      "kind": "action",
+      "code": "13504"
+    },
+    {
+      "id": "assassins-creed-odyssey",
+      "name": "Assassin's Creed Odyssey",
+      "kind": "action",
+      "code": "5059"
+    },
+    {
+      "id": "assassins-creed-origins",
+      "name": "Assassin's Creed Origins",
+      "kind": "action",
+      "code": "3539"
+    },
+    {
+      "id": "far-cry-6",
+      "name": "Far Cry 6",
+      "kind": "shooter",
+      "code": "5266"
+    },
+    {
+      "id": "far-cry-5",
+      "name": "Far Cry 5",
+      "kind": "shooter",
+      "code": "1803"
+    },
+    {
+      "id": "rainbow-six-siege",
+      "name": "Tom Clancy's Rainbow Six Siege",
+      "kind": "shooter",
+      "code": "635"
+    },
+    {
+      "id": "the-division-2",
+      "name": "Tom Clancy's The Division 2",
+      "kind": "shooter",
+      "code": "4932"
+    },
+    {
+      "id": "ghost-recon-breakpoint",
+      "name": "Tom Clancy's Ghost Recon Breakpoint",
+      "kind": "shooter",
+      "code": "11903"
+    },
+    {
+      "id": "watch-dogs-legion",
+      "name": "Watch Dogs: Legion",
+      "kind": "action",
+      "code": "3353"
+    },
+    {
+      "id": "anno-1800",
+      "name": "Anno 1800",
+      "kind": "strategy",
+      "code": "4553"
+    },
+    {
+      "id": "star-wars-outlaws",
+      "name": "Star Wars Outlaws",
+      "kind": "action",
+      "code": "17903"
+    },
+    {
+      "id": "avatar-frontiers-of-pandora",
+      "name": "Avatar: Frontiers of Pandora",
+      "kind": "action",
+      "code": "4740"
+    },
+    {
+      "id": "prince-of-persia-the-lost-crown",
+      "name": "Prince of Persia: The Lost Crown",
+      "kind": "action",
+      "code": "6145"
+    },
+    {
+      "id": "the-crew-2",
+      "name": "The Crew 2",
+      "kind": "racing",
+      "code": "5037"
+    },
+    {
+      "id": "riders-republic",
+      "name": "Riders Republic",
+      "kind": "sports",
+      "code": "5487"
+    },
+    {
+      "id": "immortals-fenyx-rising",
+      "name": "Immortals Fenyx Rising",
+      "kind": "action",
+      "code": "5405"
+    },
+    {
+      "id": "rayman-legends",
+      "name": "Rayman Legends",
+      "kind": "arcade",
+      "code": "410"
+    },
+    {
+      "id": "skull-and-bones",
+      "name": "Skull and Bones",
+      "kind": "action",
+      "code": "1713"
+    },
+    {
+      "id": "trackmania",
+      "name": "Trackmania",
+      "kind": "racing",
+      "code": "5595",
+      "free": true
+    }
+  ]
+}

@@ -129,6 +129,31 @@ on the issue: people read it, the script does not count it.
 Votes are only as honest as the accounts behind them. A recipe whose record looks
 made up is taken out by a maintainer, like any other bad recipe.
 
+## Launchers' games
+
+[`launchers/`](launchers) has the games that are played through their maker's own
+launcher: Battle.net, Ubisoft Connect, the EA app and Rockstar's, a file for each. These
+makers publish no list for others to read, so it is kept by hand. Crumpet Market shows
+the games beside every other store's, and opens the launcher on the one chosen.
+
+| Field of a game | |
+|---|---|
+| `id` | Small letters, digits and hyphens |
+| `name` | As its maker writes it |
+| `kind` | `action`, `adventure`, `arcade`, `puzzle`, `board`, `rpg`, `shooter`, `strategy`, `simulation`, `racing`, `sports` or `kids` |
+| `code` | What the launcher knows it by (`WTCG` at Battle.net, `5266` at Ubisoft). Left out where that is not known: the launcher is then only opened |
+| `steam` | Its number at Steam, if it is sold there too: its pictures come from there |
+| `mac` | `true` where there is a version for the Mac |
+| `free` | `true` where it costs nothing to play |
+
+Check a change with `python3 scripts/launchers.py launchers`. A new launcher has to be
+known to Crumpet Fetch first: how one is opened is never in a list.
+
+Battle.net's codes are those in [Lutris](https://github.com/lutris/lutris)'s source, and
+Ubisoft's numbers those people gathered in
+[UPLAY_GAME_ID](https://github.com/Haoose/UPLAY_GAME_ID), read on 2026-12-24. [None has been
+tried with a real launcher yet: say so in the pull request when you have.]
+
 ## Where the knowledge comes from
 
 - Your own trying, first of all.
