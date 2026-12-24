@@ -28,7 +28,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "OnCrumpet/Crumpet-Fetch-Run-Recipes"
 LABEL = "does-it-work"
 TITLE = "Does it work? {}"
 # The kinds of system Crumpet Fetch counts by. Anything else is not a vote.
-SYSTEMS = {"arch", "debian", "fedora", "suse", "alpine", "other"}
+SYSTEMS = {"arch", "debian", "fedora", "suse", "alpine", "crumpetos", "other"}
 # Only issues this repository opened itself are counted from: anybody can open an
 # issue with the right title.
 OURS = {"github-actions[bot]", REPO.split("/")[0]}
