@@ -57,6 +57,9 @@ jobs:
       - name: Put the list together
         run: '"$FETCH" run-recipe index recipes "$RUNNER_TEMP/index.json"'
 
+      - name: Check the counting
+        run: python3 scripts/records_test.py
+
       # What people have said of each recipe, counted from its issue. On main an
       # issue is opened for a recipe that has none; a pull request only counts.
       - name: Count what people have said
