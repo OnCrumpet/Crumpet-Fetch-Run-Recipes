@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "id": "battle-net",
+  "name": "Battle.net",
+  "maker": "Blizzard Entertainment",
+  "games": [
+    {
+      "id": "world-of-warcraft",
+      "name": "World of Warcraft",
+      "kind": "rpg",
+      "code": "WoW",
+      "mac": true
+    },
+    {
+      "id": "hearthstone",
+      "name": "Hearthstone",
+      "kind": "board",
+      "code": "WTCG",
+      "mac": true,
+      "free": true
+    },
+    {
+      "id": "overwatch",
+      "name": "Overwatch",
+      "kind": "shooter",
+      "code": "Pro",
+      "steam": "2357570",
+      "free": true
+    },
+    {
+      "id": "diablo-iv",
+      "name": "Diablo IV",
+      "kind": "rpg",
+      "code": "Fen",
+      "steam": "2344520"
+    },
+    {
+      "id": "diablo-iii",
+      "name": "Diablo III",
+      "kind": "rpg",
+      "code": "D3",
+      "mac": true
+    },
+    {
+      "id": "diablo-ii-resurrected",
+      "name": "Diablo II: Resurrected",
+      "kind": "rpg",
+      "code": "OSI",
+      "steam": "2536520"
+    },
+    {
+      "id": "starcraft-ii",
+      "name": "StarCraft II",
+      "kind": "strategy",
+      "code": "S2",
+      "mac": true,
+      "free": true
+    },
+    {
+      "id": "starcraft",
+      "name": "StarCraft",
+      "kind": "strategy",
+      "code": "S1",
+      "mac": true,
+      "free": true
+    },
+    {
+      "id": "heroes-of-the-storm",
+      "name": "Heroes of the Storm",
+      "kind": "strategy",
+      "code": "Hero",
+      "mac": true,
+      "free": true
+    },
+    {
+      "id": "warcraft-iii-reforged",
+      "name": "Warcraft III: Reforged",
+      "kind": "strategy",
+      "code": "W3",
+      "mac": true
+    }
+  ]
+}

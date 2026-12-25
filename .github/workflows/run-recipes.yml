@@ -57,6 +57,10 @@ jobs:
       - name: Put the list together
         run: '"$FETCH" run-recipe index recipes "$RUNNER_TEMP/index.json"'
 
+      # The games of makers' own launchers, a file for each launcher.
+      - name: Check the launchers' games and put their list together
+        run: python3 scripts/launchers.py launchers "$RUNNER_TEMP/launchers.json"
+
       - name: Check the counting
         run: python3 scripts/records_test.py
 
@@ -76,8 +80,9 @@ jobs:
           mkdir -p "$work" && cd "$work"
           git init -q -b published
           cp "$RUNNER_TEMP/index.json" index.json
-          printf '%s\n' "The list Crumpet Fetch reads, put together from the run recipes on main at $GITHUB_SHA. Do not edit it here." > README.md
-          git add index.json README.md
+          cp "$RUNNER_TEMP/launchers.json" launchers.json
+          printf '%s\n' "The list Crumpet Fetch reads, put together from the run recipes and launchers on main at $GITHUB_SHA. Do not edit it here." > README.md
+          git add index.json launchers.json README.md
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "The run recipes as of $GITHUB_SHA"
           # One commit, replaced each time: the branch is an output, not a history.

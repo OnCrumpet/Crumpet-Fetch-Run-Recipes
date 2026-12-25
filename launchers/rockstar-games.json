@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "id": "rockstar-games",
+  "name": "Rockstar Games Launcher",
+  "maker": "Rockstar Games",
+  "games": [
+    {
+      "id": "grand-theft-auto-v",
+      "name": "Grand Theft Auto V Enhanced",
+      "kind": "action",
+      "steam": "3240220"
+    },
+    {
+      "id": "red-dead-redemption-2",
+      "name": "Red Dead Redemption 2",
+      "kind": "action",
+      "steam": "1174180"
+    },
+    {
+      "id": "red-dead-redemption",
+      "name": "Red Dead Redemption",
+      "kind": "action",
+      "steam": "2668510"
+    },
+    {
+      "id": "grand-theft-auto-iv",
+      "name": "Grand Theft Auto IV: The Complete Edition",
+      "kind": "action",
+      "steam": "12210"
+    },
+    {
+      "id": "max-payne-3",
+      "name": "Max Payne 3",
+      "kind": "shooter",
+      "steam": "204100"
+    },
+    {
+      "id": "la-noire",
+      "name": "L.A. Noire",
+      "kind": "action",
+      "steam": "110800"
+    },
+    {
+      "id": "bully",
+      "name": "Bully: Scholarship Edition",
+      "kind": "action",
+      "steam": "12200"
+    }
+  ]
+}
