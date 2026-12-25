@@ -23,7 +23,7 @@ LAUNCHER = {"format", "fetch", "id", "name", "maker", "games"}
 
 
 def plain(text):
-    return isinstance(text, str) and text.strip() and len(text.encode()) <= 100 and text.isprintable()
+    return isinstance(text, str) and text.strip() and text.isprintable() and len(text.encode()) <= 100
 
 
 def text(entry, field):
@@ -37,12 +37,12 @@ def problems(entry, file_name):
     if not isinstance(entry, dict) or not isinstance(entry.get("games", []), list):
         yield "it is not one launcher with a list of games"
         return
-    part = r"\s*(>=|<=|>|<|=)\s*[0-9]+(\.[0-9]+){0,2}\s*"
+    part = r" *(>=|<=|>|<|=) *[0-9]{1,9}(\.[0-9]{1,9}){0,2} *"
     if "fetch" in entry and not re.fullmatch(rf"\*|{part}(,{part})*", text(entry, "fetch")):
         yield "\"fetch\" is not a range such as \">=0.12.0\""
-    if entry.get("format") != 1:
+    if type(entry.get("format")) is not int or entry["format"] != 1:
         yield "\"format\" is not 1"
-    if entry.get("id") not in KNOWN:
+    if text(entry, "id") not in KNOWN:
         yield f"\"{entry.get('id')}\" is not a launcher Crumpet Fetch knows"
     if f"{entry.get('id')}.json" != file_name:
         yield "the file is not named after its id"
@@ -81,13 +81,14 @@ def problems(entry, file_name):
 def main():
     if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
+    sys.stdout.reconfigure(errors="backslashreplace")
     entries, wrong = [], 0
     for path in sorted(glob.glob(os.path.join(sys.argv[1], "*.json"))):
         try:
             with open(path, encoding="utf-8") as file:
                 entry = json.load(file)
-        except ValueError as error:
-            print(f"{path}: not JSON: {error}")
+        except (ValueError, OSError, RecursionError) as error:
+            print(f"{path}: not read: {error}")
             wrong += 1
             continue
         for problem in problems(entry, os.path.basename(path)):
