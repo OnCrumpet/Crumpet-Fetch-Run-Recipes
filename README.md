@@ -107,7 +107,7 @@ with" lists them all, and "No recipe" last. Which is used:
 1. what the person chose there;
 2. else a recipe of their own;
 3. else the one that enough people **on the same kind of system** (`arch`,
-   `debian`, `fedora`, `suse`, `alpine`, `other`) say works: at least three, and at
+   `debian`, `fedora`, `suse`, `alpine`, `crumpetos`, `other`) say works: at least three, and at
    least three for every one who says it does not;
 4. else none. A recipe without that weight is offered, never used unasked.
 

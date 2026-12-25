@@ -61,6 +61,9 @@ jobs:
       - name: Check the launchers' games and put their list together
         run: python3 scripts/launchers.py launchers "$RUNNER_TEMP/launchers.json"
 
+      - name: Check the counting
+        run: python3 scripts/records_test.py
+
       # What people have said of each recipe, counted from its issue. On main an
       # issue is opened for a recipe that has none; a pull request only counts.
       - name: Count what people have said
