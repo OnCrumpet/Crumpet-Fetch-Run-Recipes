@@ -133,8 +133,9 @@ made up is taken out by a maintainer, like any other bad recipe.
 
 [`launchers/`](launchers) has the games that are played through their maker's own
 launcher: Battle.net, Ubisoft Connect, the EA app and Rockstar's, a file for each. These
-makers publish no list for others to read, so it is kept by hand. Crumpet Market shows
-the games beside every other store's, and opens the launcher on the one chosen.
+makers publish no list for others to read, so it is kept by hand. It is for
+Crumpet Market to show the games beside every other store's, and to open the launcher on
+the one chosen: that comes with a version after 0.11.0.
 
 | Field of a game | |
 |---|---|

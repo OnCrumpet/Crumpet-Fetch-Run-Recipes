@@ -5,8 +5,8 @@ Fetch reads.
     launchers.py launchers                    check launchers/*.json
     launchers.py launchers launchers.json     check, and write the one list
 
-The rules are those Crumpet Fetch reads by (its `crates/fetch/src/launchers.rs`), which
-passes by an entry that breaks one.
+The rules are those Crumpet Fetch reads by (its `crates/fetch/src/launchers.rs`). It
+passes by a whole launcher where one of its games breaks one, and keeps the list it had.
 """
 import glob
 import json
@@ -26,8 +26,20 @@ def plain(text):
     return isinstance(text, str) and text.strip() and len(text.encode()) <= 100 and text.isprintable()
 
 
+def text(entry, field):
+    """A field that may be left out. (Anything but text is wrong: no rule lets "?" pass.)"""
+    said = entry.get(field, "")
+    return said if isinstance(said, str) else "?"
+
+
 def problems(entry, file_name):
     """What is wrong with one launcher's file, a line each."""
+    if not isinstance(entry, dict) or not isinstance(entry.get("games", []), list):
+        yield "it is not one launcher with a list of games"
+        return
+    part = r"\s*(>=|<=|>|<|=)\s*[0-9]+(\.[0-9]+){0,2}\s*"
+    if "fetch" in entry and not re.fullmatch(rf"\*|{part}(,{part})*", text(entry, "fetch")):
+        yield "\"fetch\" is not a range such as \">=0.12.0\""
     if entry.get("format") != 1:
         yield "\"format\" is not 1"
     if entry.get("id") not in KNOWN:
@@ -40,7 +52,10 @@ def problems(entry, file_name):
         yield "it needs a name and a maker"
     seen = set()
     for game in entry.get("games", []):
-        called = game.get("id", "?")
+        if not isinstance(game, dict):
+            yield f"{game}: it is not a game"
+            continue
+        called = text(game, "id")
         if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,59}", called):
             yield f"{called}: an id is small letters, digits and hyphens"
         if called in seen:
@@ -48,12 +63,15 @@ def problems(entry, file_name):
         seen.add(called)
         if not plain(game.get("name")):
             yield f"{called}: it needs a name"
-        if game.get("kind") not in KINDS:
+        if text(game, "kind") not in KINDS:
             yield f"{called}: \"{game.get('kind')}\" is not a kind of game"
-        if not re.fullmatch(r"[A-Za-z0-9_]{0,40}", game.get("code", "")):
+        if not re.fullmatch(r"[A-Za-z0-9_]{0,40}", text(game, "code")):
             yield f"{called}: a code is letters, digits and _"
-        if not re.fullmatch(r"[0-9]{0,12}", game.get("steam", "")):
+        if not re.fullmatch(r"[0-9]{0,12}", text(game, "steam")):
             yield f"{called}: Steam's number is a number, in quotes"
+        for word in ("mac", "free"):
+            if not isinstance(game.get(word, False), bool):
+                yield f"{called}: \"{word}\" is true or false, without quotes"
         for word in sorted(game.keys() - GAME):
             yield f"{called}: \"{word}\" is not a field"
     if not seen:
