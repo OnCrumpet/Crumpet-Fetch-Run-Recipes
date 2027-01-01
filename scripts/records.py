@@ -2,7 +2,7 @@
 """Count what people have said of each run recipe, and put it beside the recipes
 in the list Crumpet Fetch reads.
 
-People say it from Crumpet Store: "It worked" or "It did not" on a program's page. Crumpet Store
+People say it from Crumpet Market: "It worked" or "It did not" on a program's page. Crumpet Market
 files that under their own GitHub name as a comment on the recipe's issue here, in
 lines this script reads:
 
@@ -87,7 +87,7 @@ def main():
         if number is None and may_open:
             body = (
                 f"What people say of the run recipe for **{name}** (`recipes/{rid}.json`).\n\n"
-                "Crumpet Store asks whoever installed the program with this recipe whether it worked, and "
+                "Crumpet Market asks whoever installed the program with this recipe whether it worked, and "
                 "files the answer here for them. The answers are counted into the list Crumpet Fetch reads: "
                 "a recipe that enough people on one kind of system say works is used there by default.\n\n"
                 "To say more than yes or no, write a comment of your own: it is read by people, not counted."
